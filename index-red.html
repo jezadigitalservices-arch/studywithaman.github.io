@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Study With Aman | Learn. Build. Grow. Succeed.</title>
+<meta name="description" content="Study With Aman: Tamil tutorials on technology, coding, business, finance and education. Learn step by step.">
+<style>
+:root {
+  --bg: #080204;
+  --surface: #120407;
+  --crimson: #dc143c;
+  --dark-red: #8b0000;
+  --glow: rgba(220, 20, 60, 0.35);
+  --text: #ffffff;
+  --muted: #b89aa1;
+  --line: #2a0c12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(139, 0, 0, 0.35), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+a { color: var(--crimson); text-decoration: none; }
+
+/* Top bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 6%;
+  background: rgba(8, 2, 4, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: bold; letter-spacing: 1px; font-size: 1rem; color: var(--text); }
+.brand img { border-radius: 50%; }
+.brand span { color: var(--crimson); }
+nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { color: var(--text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+nav a:hover { color: var(--crimson); }
+
+/* Hero with corner labels and device frame */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 90px 6% 60px;
+}
+.corner {
+  position: absolute;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.corner b { display: block; color: var(--text); font-size: 0.95rem; letter-spacing: 0; text-transform: none; margin-top: 4px; }
+.corner.tl { top: 26px; left: 6%; text-align: left; }
+.corner.tr { top: 26px; right: 6%; text-align: right; }
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero h1 em { font-style: normal; color: var(--crimson); text-shadow: 0 0 24px var(--glow); }
+.hero p { color: var(--muted); max-width: 560px; margin: 0 auto 34px; }
+
+.device {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px;
+  background: #0c0306;
+  border: 2px solid #2b0d14;
+  border-radius: 26px;
+  box-shadow: 0 0 80px var(--glow), inset 0 0 30px rgba(0,0,0,0.6);
+}
+.screen {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+}
+.screen iframe { width: 100%; height: 100%; border: 0; }
+.caption {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btns { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-primary { background: var(--crimson); color: var(--text); box-shadow: 0 0 24px var(--glow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px var(--glow); }
+.btn-ghost { border: 1px solid var(--crimson); color: var(--text); }
+.btn-ghost:hover { background: rgba(220, 20, 60, 0.12); }
+
+/* Sections */
+section { padding: 90px 6%; }
+.section-head { text-align: center; margin-bottom: 46px; }
+.label {
+  font-size: 0.75rem;
+  color: var(--crimson);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+h2 { font-size: 2rem; margin-bottom: 10px; }
+.sub { color: var(--muted); max-width: 580px; margin: 0 auto; }
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 30px 26px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-5px); border-color: var(--crimson); box-shadow: 0 0 30px var(--glow); }
+.card .num { color: var(--dark-red); font-weight: bold; font-size: 0.85rem; margin-bottom: 14px; }
+.card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 0.92rem; }
+
+/* Academy */
+.academy {
+  max-width: 1040px;
+  margin: 26px auto 0;
+  padding: 34px 30px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2a0609, #120407);
+  border: 1px solid var(--dark-red);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.academy h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.academy p { color: var(--muted); }
+
+/* About */
+.about { text-align: center; }
+.about p.lead { color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
+.contact {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.contact div { font-size: 0.9rem; }
+.contact small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.7rem; margin-bottom: 4px; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 26px 6%;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+}
+.wordmark { color: var(--text); font-weight: bold; letter-spacing: 1px; }
+.wordmark span { color: var(--crimson); }
+
+/* Entrance animation */
+.reveal { opacity: 0; transform: translateY(18px); animation: rise 0.9s ease forwards; }
+.reveal.d2 { animation-delay: 0.15s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .corner { display: none; }
+  .device { padding: 10px; border-radius: 18px; }
+  .hero { padding-top: 60px; }
+  section { padding: 70px 5%; }
+  .academy { padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none; opacity: 1; transform: none; }
+  .card, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#home"><img src="logo.png" alt="Study With Aman logo" width="46" height="46"><span>STUDY WITH <span>AMAN</span></span></a>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#about">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="hero reveal">
+  <div class="corner tl">Channel<b>Study With Aman</b></div>
+  <div class="corner tr">Focus<b>Technology</b></div>
+
+  <h1>LEARN &bull; BUILD &bull; GROW &bull; <em>SUCCEED</em></h1>
+  <p>Tamil-la technology, coding, business, finance and education, step by step. Padichu, practice pannu, munnaadi po.</p>
+
+  <div class="device">
+    <div class="screen">
+      <iframe src="https://www.youtube-nocookie.com/embed/QqbQXxJxkjI" title="Study With Aman latest video" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+  <div class="caption">Latest video</div>
+
+  <div class="btns">
+    <a class="btn btn-primary" href="https://www.youtube.com/@StudyWithamaan" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    <a class="btn btn-ghost" href="#learning">Explore Topics</a>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="section-head">
+    <div class="label">Videos</div>
+    <h2>Watch &amp; Learn</h2>
+    <p class="sub">Latest tutorials. Full video list-kaaga YouTube channel-ai paarunga.</p>
+  </div>
+  <div class="btns" style="margin-top:0">
+    <a class="btn btn-primary" href="https://www.youtube.com/@StudyWithamaan" target="_blank" rel="noopener">Watch All Videos</a>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="section-head">
+    <div class="label">Learning</div>
+    <h2>What We Cover</h2>
+    <p class="sub">Naanga cover panra main topics.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Technology</h3><p>Website development, HTML, CSS, JavaScript, Python and AI basics.</p></div>
+    <div class="card"><div class="num">02</div><h3>Business</h3><p>Freelancing basics, online business ideas and practical growth tips.</p></div>
+    <div class="card"><div class="num">03</div><h3>Finance</h3><p>Money management basics, saving and smart spending habits.</p></div>
+    <div class="card"><div class="num">04</div><h3>Education</h3><p>A/L preparation and study methods to learn better.</p></div>
+  </div>
+
+  <div class="academy">
+    <div>
+      <h3>Learning Academy</h3>
+      <p>Courses, lessons and step-by-step projects are on the way.</p>
+      <p style="margin-top:14px"><strong style="color:#ffffff">Course 01: Website Development (Day 01)</strong><br>Tamil &middot; HTML, CSS and JavaScript basics &middot; Coming soon</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:jezamaan5735@gmail.com?subject=Learning%20Academy%20Waitlist">Join the Waitlist</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="section-head">
+    <div class="label">About &amp; Contact</div>
+    <h2>Learn. Build. Grow. Succeed.</h2>
+  </div>
+  <p class="lead">Study With Aman is a Tamil-language channel that helps students understand technology and life skills through practical, step-by-step lessons.</p>
+  <div class="contact">
+    <div><small>Email</small><a href="mailto:jezamaan5735@gmail.com">jezamaan5735@gmail.com</a></div>
+    <div><small>YouTube</small><a href="https://www.youtube.com/@StudyWithamaan" target="_blank" rel="noopener">@StudyWithamaan</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">STUDY WITH <span>AMAN</span></div>
+  <div>&copy; Study With Aman &middot; Learn. Build. Grow. Succeed.</div>
+</footer>
+
+</body>
+</html>
